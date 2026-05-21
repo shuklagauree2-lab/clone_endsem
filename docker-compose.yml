@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - TZ=Asia/Kolkata
+      # IT CRAFT
+      - ITCRAFT_EMAIL=gaureearcade@gmail.com
+      - ITCRAFT_APP_PASSWORD=vkbwksrhanxyxieb
+      - ITCRAFT_PASSKEY=itcraft123
+
+      # PERSONAL
+      - common_users=itcraftuser_789
+
+      # SECURITY KEY (For Password Encryption)
+      - ENCRYPTION_KEY=7S3WnL9mG6rX6_T6vL3mXv4K8zW4R4kL3Y6L9_X6kL4=
+    volumes:
+      - ./backend:/app
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    stdin_open: true
+    tty: true
+    depends_on:
+      - backend

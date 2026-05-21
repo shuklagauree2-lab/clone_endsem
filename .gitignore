@@ -1,0 +1,11 @@
+# Security first
+.env
+
+# OS specific
+Thumbs.db
+.DS_Store
+
+# Ignore idea folder at root
+.idea/
+.venv
+receipients.csv
